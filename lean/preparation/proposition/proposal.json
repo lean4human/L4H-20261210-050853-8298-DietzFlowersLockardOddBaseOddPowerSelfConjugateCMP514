@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The base $m$ ranges over all odd integers at least $2$.",
+      "id": "odd-base",
+      "lean_fragment": "∃ m : ℕ, 2 ≤ m ∧ Odd m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonnegative integer $s$ such that $m^{2s+1}$ admits a self-conjugate CMP?",
+      "id": "odd-exponent-and-size",
+      "lean_fragment": "∃ (s : ℕ) (μ : YoungDiagram),\n      μ.cells.card = m ^ (2 * s + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $m\\ge 2$, a partition is $m$-ary if every part is $m^j$ for some integer $j\\ge 0$.",
+      "id": "m-ary-parts",
+      "lean_fragment": "(∀ i : ℕ, 0 < μ.rowLen i → ∃ j : ℕ, μ.rowLen i = m ^ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjugate partition is obtained by reflecting its Ferrers diagram across the main diagonal. A partition is a conjugate $m$-ary partition (CMP) if both the partition and its conjugate are $m$-ary.",
+      "id": "m-ary-conjugate-parts",
+      "lean_fragment": "(∀ i : ℕ, 0 < μ.transpose.rowLen i → ∃ j : ℕ, μ.transpose.rowLen i = m ^ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is self-conjugate if it equals its conjugate.\n\nDoes there exist an odd integer $m\\ge 2$ and a nonnegative integer $s$ such that $m^{2s+1}$ admits a self-conjugate CMP?",
+      "id": "self-conjugate-existence",
+      "lean_fragment": "μ.transpose = μ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7690fe947f81142ca7b4b5cfcb51511b56893aba",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the existence question using a finite Ferrers diagram of the given size, the two m-ary conditions and equality with its transpose.",
+      "credit": "Geoffrey D. Dietz, Timothy B. Flowers, and Shannon R. Lockard posed Question 5.14 in the journal article. The cited TrureTuring declaration gives the negative answer.",
+      "motivation": "Discussion 5.11 gives square self-conjugate CMPs of every even power. Question 5.14 asks whether an odd power can have such a partition when the base is odd.",
+      "statement": "For an integer $m\\ge 2$, a partition is $m$-ary if every part is $m^j$ for some integer $j\\ge 0$. The conjugate partition is obtained by reflecting its Ferrers diagram across the main diagonal. A partition is a conjugate $m$-ary partition (CMP) if both the partition and its conjugate are $m$-ary. It is self-conjugate if it equals its conjugate.\n\nDoes there exist an odd integer $m\\ge 2$ and a nonnegative integer $s$ such that $m^{2s+1}$ admits a self-conjugate CMP?",
+      "title": "Do odd powers of odd bases admit self-conjugate m-ary partitions? (Dietz–Flowers–Lockard, Question 5.14)"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有限 Ferrers 图表述存在性问题。图的格子数等于指定奇次幂，图和转置的所有正行长都是同一底数的幂，且转置等于原图。",
+      "credit": "Geoffrey D. Dietz、Timothy B. Flowers 和 Shannon R. Lockard 在期刊论文中提出问题 5.14。所引 TrureTuring 固定声明给出否定答案。",
+      "motivation": "讨论 5.11 给出每个偶次幂的正方形自共轭 CMP。问题 5.14 询问底数为奇数时，其奇次幂是否也有自共轭 CMP。",
+      "statement": "设 $m\\ge 2$ 为整数。如果一个整数分拆的每一部分都形如 $m^j$，其中 $j$ 为非负整数，就称它为 $m$ 元分拆。沿主对角线反射分拆的 Ferrers 图，得到其共轭分拆。如果一个分拆及其共轭分拆都是 $m$ 元分拆，就称它为共轭 $m$ 元分拆（CMP）。如果分拆等于其共轭分拆，就称它为自共轭分拆。\n\n是否存在奇整数 $m\\ge 2$ 和非负整数 $s$，使得 $m^{2s+1}$ 有一个自共轭的 CMP？",
+      "title": "奇数底数的奇次幂是否有自共轭的 m 元分拆？（Dietz–Flowers–Lockard，问题 5.14）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-050853-8298-DietzFlowersLockardOddBaseOddPowerSelfConjugateCMP514",
+  "review_scope": {
+    "boundary_cases": "At s = 0 the target includes exponent one. At j = 0 it admits parts of length one. Zero-length absent rows impose no condition and the positive prescribed size excludes an empty diagram.",
+    "correspondence": {
+      "conclusion": "The target asks whether there exists a diagram of that size satisfying both m-ary conditions and equality to its transpose.",
+      "correspondence": "The finite YoungDiagram models the Ferrers diagram. Cell count is the partitioned integer, positive row lengths are the parts, and transpose models conjugation.",
+      "definitions": "Definition 1.1(1)–(3) on printed page 386 defines conjugation by Ferrers reflection and requires the partition and its conjugate to be m-ary.",
+      "hypotheses": "The base is any odd integer at least two, and the exponent is any positive odd integer. Each positive part is a nonnegative power of the base.",
+      "reviewer": "site-review-3EVgw6T9l4Ld45sHwPjNeihNernaYPcp4dcFtVCzUyg",
+      "scope": "The review covers the complete Question 5.14 of the journal article, with the base convention from its introduction and the definitions from §1.",
+      "source_statement": "Journal §5, Question 5.14 on printed page 404 asks whether an odd power at an odd base admits a self-conjugate CMP."
+    },
+    "dependencies": "The frozen target imports Mathlib for YoungDiagram and elementary arithmetic. Solution.lean imports the fixed TrureTuring module and applies its theorem to the witnesses unpacked from the target.",
+    "domains": "The Lean natural base subject to 2 ≤ m is the source integer base at least two. Natural s parametrizes positive odd exponents. Natural j parametrizes powers allowed as parts.",
+    "nonvacuity": "At any allowed base and size, the one-row diagram of that size is a CMP, with a transpose consisting of rows of length one. The remaining equality asks for a self-conjugate CMP.",
+    "preparer": "site-publication-7690fe947f81142ca7b4b5cfcb51511b56893aba",
+    "reviewer": "site-review-3EVgw6T9l4Ld45sHwPjNeihNernaYPcp4dcFtVCzUyg",
+    "source_sha256": "4f1af2cb5f18111e9165194c456df9ba23fa9b1466bc9ab549d2e5c56971990a",
+    "target_digest": "4f28a5d7f79bf3fcad25924f3aafd91e212efc61052dc80e10f02feccfc0305b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey D. Dietz",
+      "Timothy B. Flowers",
+      "Shannon R. Lockard"
+    ],
+    "locator": "§5, Question 5.14, printed p. 404 (publisher PDF p. 20). DOI 10.13069/jacodesmath.v13i3.393. Definition 1.1(1)–(3), printed p. 386.",
+    "path": "README.md",
+    "prior_credit": "Dietz, Flowers, and Lockard posed the question in the journal article. The TrureTuring contributors proved nonexistence for every odd base m ≥ 2 and every odd exponent in D5.S3.Combinatorics.Partitions.OddPowerSelfConjugateCMP.result.",
+    "revision": "7690fe947f81142ca7b4b5cfcb51511b56893aba",
+    "sha256": "4f1af2cb5f18111e9165194c456df9ba23fa9b1466bc9ab549d2e5c56971990a"
+  },
+  "source_digest": "4f1af2cb5f18111e9165194c456df9ba23fa9b1466bc9ab549d2e5c56971990a",
+  "sources": {
+    "README.md": {
+      "sha256": "4f1af2cb5f18111e9165194c456df9ba23fa9b1466bc9ab549d2e5c56971990a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ m : ℕ, 2 ≤ m ∧ Odd m ∧\n    ∃ (s : ℕ) (μ : YoungDiagram),\n      μ.cells.card = m ^ (2 * s + 1) ∧\n      (∀ i : ℕ, 0 < μ.rowLen i → ∃ j : ℕ, μ.rowLen i = m ^ j) ∧\n      (∀ i : ℕ, 0 < μ.transpose.rowLen i → ∃ j : ℕ, μ.transpose.rowLen i = m ^ j) ∧\n      μ.transpose = μ\n",
+    "state": "preparing",
+    "target_digest": "4f28a5d7f79bf3fcad25924f3aafd91e212efc61052dc80e10f02feccfc0305b"
+  },
+  "target_id": "proposition"
+}

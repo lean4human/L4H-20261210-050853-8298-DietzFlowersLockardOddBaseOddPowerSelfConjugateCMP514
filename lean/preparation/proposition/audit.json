@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first possible witness base is three. The lower bound excludes one, and the parity condition excludes two.",
+      "clause": "odd-base",
+      "conclusion": "A witness must supply one admissible base together with an exponent parameter and a partition diagram.",
+      "definitions": "Lean naturals with 2 ≤ m identify exactly the integers at least two from the introduction.",
+      "dependencies": "The lower bound is stated in the introduction on printed page 387. The odd restriction comes from Question 5.14.",
+      "hypotheses": "The explicit conjunction Odd m imposes the parity in the opening words of Question 5.14.",
+      "nonvacuity": "The base conditions are inhabited, for example by three, and apply equally to odd composite bases such as nine.",
+      "quantifiers": "The leading existential ranges over the choice of base, as in asking whether any odd base has an example.",
+      "scope_and_credit": "The base ranges over the full odd domain of the journal question by Dietz, Flowers, and Lockard.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value s = 0 yields exponent one. All specified powers are positive, so the cell count excludes the empty diagram.",
+      "clause": "odd-exponent-and-size",
+      "conclusion": "The equality fixes the total size of the same diagram that must satisfy the two row conditions and self-conjugacy.",
+      "definitions": "The number partitioned is the cardinality of the finite cell set. The expression 2 * s + 1 enumerates positive odd integers.",
+      "dependencies": "Question 5.14 supplies the odd-power size. Definition 1.1 treats the Ferrers diagram as the diagram of a partition.",
+      "hypotheses": "The chosen diagram has exactly m to the power 2 * s + 1 cells, as required for a partition of that number.",
+      "nonvacuity": "For every allowed base and exponent a single row of the specified length realizes the required size and both m-ary conditions.",
+      "quantifiers": "The target chooses s and a Young diagram existentially for the chosen base, with every positive odd exponent represented by some s.",
+      "scope_and_credit": "The journal question leaves the odd exponent arbitrary. The Lean parametrization includes its whole range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent row is exempt by the positivity guard. The exponent zero gives a legitimate part of length one.",
+      "clause": "m-ary-parts",
+      "conclusion": "Every part of the chosen diagram has the required base, with repeated powers allowed as repeated rows.",
+      "definitions": "A finite Ferrers diagram gives the parts as its positive row lengths. Zero lengths correspond to rows outside the partition.",
+      "dependencies": "This comparison uses Definition 1.1(2) and the YoungDiagram row-length operation from Mathlib.",
+      "hypotheses": "An exponent j in the naturals gives precisely a nonnegative integral power, as in the indexing of Definition 1.1(2).",
+      "nonvacuity": "A row of length m is an allowed part, and the distinct row lengths in the paper example 9, 3, 3 are powers of three.",
+      "quantifiers": "The row condition is universal in the index i and introduces an exponent j for each positive row length.",
+      "scope_and_credit": "The original definition determines the part condition. Its multiplicities count repeated powers in the same partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-length absent rows of the transpose are exempt. A column of height one is allowed by exponent zero.",
+      "clause": "m-ary-conjugate-parts",
+      "conclusion": "The original row condition together with the transpose row condition establishes that the chosen partition is a CMP.",
+      "definitions": "Reflecting a Ferrers diagram across its main diagonal gives its transpose, whose positive row lengths are the original column heights.",
+      "dependencies": "Definition 1.1(1) supplies reflection and Definition 1.1(3) supplies the conjunction with the original m-ary condition.",
+      "hypotheses": "Definition 1.1(3) requires the same base for the original and conjugate partitions. Both universal row conditions occur in the target.",
+      "nonvacuity": "The conjugate of the paper example with rows 9, 3, 3 has three parts of length three and six of length one.",
+      "quantifiers": "For each positive row of the transpose the target separately requires an exponent from the natural numbers.",
+      "scope_and_credit": "The CMP condition uses Definition 1.1 of the journal paper and keeps the single base used by Question 5.14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper gives square examples at even exponents in Discussion 5.11. The factor 2 * s + 1 restricts the target to odd exponents.",
+      "clause": "self-conjugate-existence",
+      "conclusion": "The frozen proposition is the existence asked in Question 5.14. The fixed upstream result denies transpose equality for every such candidate.",
+      "definitions": "A partition of an integer is determined by its Ferrers diagram, so equality of the diagrams is equality of the partitions.",
+      "dependencies": "The source statement uses Ferrers reflection from Definition 1.1(1). The available disproof applies the fixed TrureTuring result to these same witnesses.",
+      "hypotheses": "The equality applies to the diagram with the required cell count and both m-ary conditions under the odd-base hypothesis.",
+      "nonvacuity": "Self-conjugacy is an actual additional condition: the one-row diagram of size three satisfies the size and CMP requirements at base three and has a different transpose.",
+      "quantifiers": "The question asks for some base, odd power and diagram. Equality with the transpose is part of the predicate on that existential witness.",
+      "scope_and_credit": "Dietz, Flowers, and Lockard pose the existence question. The TrureTuring contributors supplied the negative answer in the cited declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "703afd5dcd8332d497ee35eea8471ceeab8517cb1c56db0732fdd4393b99352d",
+  "repository": "lean4human/L4H-20261210-050853-8298-DietzFlowersLockardOddBaseOddPowerSelfConjugateCMP514",
+  "reviewer_operation": "site-review-3EVgw6T9l4Ld45sHwPjNeihNernaYPcp4dcFtVCzUyg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.14, Definition 1.1(1)–(3), and the base range given in the introduction account for every condition in the frozen statement. The natural base with the stated bound and parity, the natural parameter for all positive odd exponents, and the finite Young diagram account for the existential witnesses. Cell count fixes the partitioned integer. Universal positive-row conditions encode the parts of the partition and its conjugate, and equality with the transpose encodes self-conjugacy. The source asks whether any such witness exists. The frozen proposition takes that existential direction and the available upstream declaration supplies its negation.",
+  "source_digest": "4f1af2cb5f18111e9165194c456df9ba23fa9b1466bc9ab549d2e5c56971990a",
+  "target_id": "proposition"
+}
