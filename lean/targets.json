@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-050853-8298-DietzFlowersLockardOddBaseOddPowerSelfConjugateCMP514",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $m\\ge 2$, a partition is $m$-ary if every part is $m^j$ for some integer $j\\ge 0$. The conjugate partition is obtained by reflecting its Ferrers diagram across the main diagonal. A partition is a conjugate $m$-ary partition (CMP) if both the partition and its conjugate are $m$-ary. It is self-conjugate if it equals its conjugate.\n\nDoes there exist an odd integer $m\\ge 2$ and a nonnegative integer $s$ such that $m^{2s+1}$ admits a self-conjugate CMP?",
+          "title": "Do odd powers of odd bases admit self-conjugate m-ary partitions? (Dietz–Flowers–Lockard, Question 5.14)",
+          "value": "Discussion 5.11 constructs a square self-conjugate CMP of every even power of $m$. Question 5.14 asks whether any odd power can also occur when $m$ is odd."
+        },
+        "zh": {
+          "statement": "设 $m\\ge 2$ 为整数。如果一个整数分拆的每一部分都形如 $m^j$，其中 $j$ 为非负整数，就称它为 $m$ 元分拆。沿主对角线反射分拆的 Ferrers 图，得到其共轭分拆。如果一个分拆及其共轭分拆都是 $m$ 元分拆，就称它为共轭 $m$ 元分拆（CMP）。如果分拆等于其共轭分拆，就称它为自共轭分拆。\n\n是否存在奇整数 $m\\ge 2$ 和非负整数 $s$，使得 $m^{2s+1}$ 有一个自共轭的 CMP？",
+          "title": "奇数底数的奇次幂是否有自共轭的 m 元分拆？（Dietz–Flowers–Lockard，问题 5.14）",
+          "value": "讨论 5.11 为 $m$ 的每个偶次幂构造了一个 Ferrers 图为正方形的自共轭 CMP。问题 5.14 询问底数 $m$ 为奇数时，奇次幂是否也有自共轭的 CMP。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geoffrey D. Dietz",
+          "Timothy B. Flowers",
+          "Shannon R. Lockard"
+        ],
+        "locator": "§5, Question 5.14, printed p. 404 (publisher PDF p. 20). DOI 10.13069/jacodesmath.v13i3.393. Definition 1.1(1)–(3), printed p. 386.",
+        "path": "README.md",
+        "prior_credit": "Dietz, Flowers, and Lockard posed the question in the journal article. The TrureTuring contributors proved nonexistence for every odd base m ≥ 2 and every odd exponent in D5.S3.Combinatorics.Partitions.OddPowerSelfConjugateCMP.result.",
+        "revision": "7690fe947f81142ca7b4b5cfcb51511b56893aba",
+        "sha256": "4f1af2cb5f18111e9165194c456df9ba23fa9b1466bc9ab549d2e5c56971990a"
+      },
+      "state": "preparing",
+      "target_digest": "4f28a5d7f79bf3fcad25924f3aafd91e212efc61052dc80e10f02feccfc0305b"
+    }
+  }
 }
